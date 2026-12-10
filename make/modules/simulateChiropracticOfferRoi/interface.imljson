@@ -1,0 +1,107 @@
+[
+  {
+    "name": "summary",
+    "label": "Summary",
+    "type": "text"
+  },
+  {
+    "name": "valid",
+    "label": "valid",
+    "type": "boolean"
+  },
+  {
+    "name": "leads",
+    "label": "leads",
+    "type": "number"
+  },
+  {
+    "name": "bookedConsults",
+    "label": "bookedConsults",
+    "type": "number"
+  },
+  {
+    "name": "showedDay1Visits",
+    "label": "showedDay1Visits",
+    "type": "number"
+  },
+  {
+    "name": "newCarePlans",
+    "label": "newCarePlans",
+    "type": "number"
+  },
+  {
+    "name": "frontEndCollected",
+    "label": "frontEndCollected",
+    "type": "number"
+  },
+  {
+    "name": "carePlanCollected",
+    "label": "carePlanCollected",
+    "type": "number"
+  },
+  {
+    "name": "totalCollectedRevenue",
+    "label": "totalCollectedRevenue",
+    "type": "number"
+  },
+  {
+    "name": "netAfterAdSpend",
+    "label": "netAfterAdSpend",
+    "type": "number"
+  },
+  {
+    "name": "roas",
+    "label": "roas",
+    "type": "number"
+  },
+  {
+    "name": "costPerBooked",
+    "label": "costPerBooked",
+    "type": "number"
+  },
+  {
+    "name": "costPerShowed",
+    "label": "costPerShowed",
+    "type": "number"
+  },
+  {
+    "name": "costPerNewCarePlan",
+    "label": "costPerNewCarePlan",
+    "type": "number"
+  },
+  {
+    "name": "liftWithTightFollowUp",
+    "label": "liftWithTightFollowUp",
+    "type": "collection",
+    "spec": [
+      {
+        "name": "projectedShowRatePct",
+        "label": "projectedShowRatePct",
+        "type": "number"
+      },
+      {
+        "name": "projectedShowedVisits",
+        "label": "projectedShowedVisits",
+        "type": "number"
+      },
+      {
+        "name": "projectedTotalRevenue",
+        "label": "projectedTotalRevenue",
+        "type": "number"
+      },
+      {
+        "name": "incrementalMonthlyRevenue",
+        "label": "incrementalMonthlyRevenue",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "name": "benchmarkNotes",
+    "label": "benchmarkNotes",
+    "type": "array",
+    "spec": {
+      "type": "text"
+    }
+  }
+]

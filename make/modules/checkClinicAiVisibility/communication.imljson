@@ -1,0 +1,33 @@
+{
+  "url": "/api/mcp",
+  "method": "POST",
+  "body": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "check_clinic_ai_visibility",
+      "arguments": {
+        "clinic": "{{parameters.clinic}}",
+        "city": "{{parameters.city}}",
+        "state": "{{parameters.state}}",
+        "website": "{{parameters.website}}"
+      }
+    }
+  },
+  "response": {
+    "output": {
+      "summary": "{{body.result.content[0].text}}",
+      "status": "{{body.result.structuredContent.status}}",
+      "score": "{{body.result.structuredContent.score}}",
+      "named": "{{body.result.structuredContent.named}}",
+      "clinic": "{{body.result.structuredContent.clinic}}",
+      "city": "{{body.result.structuredContent.city}}",
+      "state": "{{body.result.structuredContent.state}}",
+      "competitors": "{{body.result.structuredContent.competitors}}",
+      "fixes": "{{body.result.structuredContent.fixes}}",
+      "message": "{{body.result.structuredContent.message}}",
+      "method": "{{body.result.structuredContent.method}}"
+    }
+  }
+}

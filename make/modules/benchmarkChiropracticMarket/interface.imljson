@@ -1,0 +1,116 @@
+[
+  {
+    "name": "summary",
+    "label": "Summary",
+    "type": "text"
+  },
+  {
+    "name": "specialty",
+    "label": "specialty",
+    "type": "text"
+  },
+  {
+    "name": "datasetContext",
+    "label": "datasetContext",
+    "type": "collection",
+    "spec": [
+      {
+        "name": "clinicsHelped",
+        "label": "clinicsHelped",
+        "type": "text"
+      },
+      {
+        "name": "tenure",
+        "label": "tenure",
+        "type": "text"
+      },
+      {
+        "name": "patientLeadsCaptured",
+        "label": "patientLeadsCaptured",
+        "type": "text"
+      },
+      {
+        "name": "trackedAdSpend",
+        "label": "trackedAdSpend",
+        "type": "text"
+      },
+      {
+        "name": "estimatedClinicRevenue",
+        "label": "estimatedClinicRevenue",
+        "type": "text"
+      },
+      {
+        "name": "verifiedClinicRoiRange",
+        "label": "verifiedClinicRoiRange",
+        "type": "text"
+      },
+      {
+        "name": "trackedClinicMonthlyAvg",
+        "label": "trackedClinicMonthlyAvg",
+        "type": "text"
+      },
+      {
+        "name": "trackedClinicWindow",
+        "label": "trackedClinicWindow",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "name": "count",
+    "label": "count",
+    "type": "number"
+  },
+  {
+    "name": "benchmarks",
+    "label": "benchmarks",
+    "type": "array",
+    "spec": [
+      {
+        "name": "id",
+        "label": "id",
+        "type": "text"
+      },
+      {
+        "name": "category",
+        "label": "category",
+        "type": "text"
+      },
+      {
+        "name": "label",
+        "label": "label",
+        "type": "text"
+      },
+      {
+        "name": "value",
+        "label": "value",
+        "type": "text"
+      },
+      {
+        "name": "sampleSize",
+        "label": "sampleSize",
+        "type": "text"
+      },
+      {
+        "name": "period",
+        "label": "period",
+        "type": "text"
+      },
+      {
+        "name": "source",
+        "label": "source",
+        "type": "text"
+      },
+      {
+        "name": "summary",
+        "label": "summary",
+        "type": "text"
+      },
+      {
+        "name": "caveat",
+        "label": "caveat",
+        "type": "text"
+      }
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "name": "chiroflow-clinic-growth",
+  "label": "ChiroFlow Clinic Growth",
+  "description": "Free read-only chiropractic clinic growth tools: Google review math, offer ROI modeling, market benchmarks, and live AI search visibility checks. No login or API key required.",
+  "theme": "#0F172A",
+  "language": "en",
+  "countries": [
+    "us"
+  ],
+  "audience": "public",
+  "version": 1
+}

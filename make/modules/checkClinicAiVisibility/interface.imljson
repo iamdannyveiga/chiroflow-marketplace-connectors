@@ -1,0 +1,146 @@
+[
+  {
+    "name": "summary",
+    "label": "Summary",
+    "type": "text"
+  },
+  {
+    "name": "status",
+    "label": "status",
+    "type": "text"
+  },
+  {
+    "name": "score",
+    "label": "score",
+    "type": "number"
+  },
+  {
+    "name": "named",
+    "label": "named",
+    "type": "boolean"
+  },
+  {
+    "name": "clinic",
+    "label": "clinic",
+    "type": "text"
+  },
+  {
+    "name": "city",
+    "label": "city",
+    "type": "text"
+  },
+  {
+    "name": "state",
+    "label": "state",
+    "type": "text"
+  },
+  {
+    "name": "competitors",
+    "label": "competitors",
+    "type": "array",
+    "spec": {
+      "type": "text"
+    }
+  },
+  {
+    "name": "fixes",
+    "label": "fixes",
+    "type": "array",
+    "spec": [
+      {
+        "name": "text",
+        "label": "text",
+        "type": "text"
+      },
+      {
+        "name": "evidence",
+        "label": "evidence",
+        "type": "text"
+      },
+      {
+        "name": "verified",
+        "label": "verified",
+        "type": "boolean"
+      },
+      {
+        "name": "label",
+        "label": "label",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "name": "message",
+    "label": "message",
+    "type": "text"
+  },
+  {
+    "name": "method",
+    "label": "method",
+    "type": "collection",
+    "spec": [
+      {
+        "name": "prompt",
+        "label": "prompt",
+        "type": "text"
+      },
+      {
+        "name": "formula",
+        "label": "formula",
+        "type": "text"
+      },
+      {
+        "name": "checked_at",
+        "label": "checked_at",
+        "type": "text"
+      },
+      {
+        "name": "location_code",
+        "label": "location_code",
+        "type": "number"
+      },
+      {
+        "name": "engines",
+        "label": "engines",
+        "type": "array",
+        "spec": [
+          {
+            "name": "id",
+            "label": "id",
+            "type": "text"
+          },
+          {
+            "name": "state",
+            "label": "state",
+            "type": "text"
+          },
+          {
+            "name": "reason",
+            "label": "reason",
+            "type": "text"
+          },
+          {
+            "name": "mentioned",
+            "label": "mentioned",
+            "type": "boolean"
+          },
+          {
+            "name": "cost_usd",
+            "label": "cost_usd",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "name": "cost_usd",
+        "label": "cost_usd",
+        "type": "number"
+      },
+      {
+        "name": "cost_unknown",
+        "label": "cost_unknown",
+        "type": "boolean"
+      }
+    ]
+  }
+]

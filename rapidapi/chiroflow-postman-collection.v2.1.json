@@ -1,0 +1,201 @@
+{
+  "info": {
+    "name": "ChiroFlow Clinic Growth API",
+    "description": "Free, read-only chiropractic clinic growth tools over JSON-RPC 2.0. No API key. Support: support@chiroflow.ai. Terms: https://chiroflow.ai/terms-of-service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Check Clinic AI Visibility",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"check_clinic_ai_visibility\",\n    \"arguments\": {\n      \"clinic\": \"Summit Spine Chiropractic\",\n      \"city\": \"Austin\",\n      \"state\": \"TX\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/mcp",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "mcp"
+          ]
+        },
+        "description": "Checks whether a chiropractic clinic is named for its city across ChatGPT, Gemini, Google AI, and Perplexity. Returns a 0-100 score, named local competitors, and site fixes. Live check, can take up to about 60 seconds."
+      },
+      "response": []
+    },
+    {
+      "name": "Benchmark Chiropractic Market",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"benchmark_chiropractic_market\",\n    \"arguments\": {\n      \"specialty\": \"softwave\"\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/mcp",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "mcp"
+          ]
+        },
+        "description": "Returns anonymized chiropractic marketing and Google Maps benchmarks with explicit sample sizes, observation windows and caveats, by specialty category."
+      },
+      "response": []
+    },
+    {
+      "name": "Calculate Google Review Goal",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"calculate_google_review_goal\",\n    \"arguments\": {\n      \"current_rating\": 4.5,\n      \"current_reviews\": 72,\n      \"target_rating\": 4.8\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/mcp",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "mcp"
+          ]
+        },
+        "description": "Computes the number of consecutive 5-star Google reviews needed to reach a target star rating, the cost of one 1-star review, and compares review count to chiropractic Map Pack #1 and #5 medians."
+      },
+      "response": []
+    },
+    {
+      "name": "Simulate Chiropractic Offer ROI",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"simulate_chiropractic_offer_roi\",\n    \"arguments\": {\n      \"monthly_ad_spend\": 2500,\n      \"cost_per_lead\": 24,\n      \"booking_rate_pct\": 65,\n      \"show_rate_pct\": 40,\n      \"care_plan_close_rate_pct\": 42,\n      \"avg_care_plan_value\": 2000,\n      \"front_end_offer_price\": 69\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/mcp",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "mcp"
+          ]
+        },
+        "description": "Models an illustrative monthly chiropractic funnel (leads, booked, Day-1 showed, care plans, ROAS) from ad spend and conversion rates, plus a show-rate sensitivity. Illustrative only, not a guarantee."
+      },
+      "response": []
+    },
+    {
+      "name": "List Available Tools",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/list\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/mcp",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "mcp"
+          ]
+        },
+        "description": "Lists the four ChiroFlow tools with titles, input schemas and read-only annotations."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://chiroflow.ai",
+      "type": "string"
+    }
+  ]
+}

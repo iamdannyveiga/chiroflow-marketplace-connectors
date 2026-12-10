@@ -1,0 +1,7 @@
+{
+  "name": "checkClinicAiVisibility",
+  "label": "Check Clinic AI Visibility",
+  "description": "Checks whether a chiropractic clinic is named for its city across ChatGPT, Gemini, Google AI, and Perplexity. Returns a 0-100 score, named local competitors, and site fixes. Live check, can take up to about 60 seconds.",
+  "type": "action",
+  "crud": "read"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "benchmarkChiropracticMarket",
+  "label": "Benchmark Chiropractic Market",
+  "description": "Returns anonymized chiropractic marketing and Google Maps benchmarks with explicit sample sizes, observation windows and caveats, by specialty category.",
+  "type": "action",
+  "crud": "read"
+}

@@ -1,0 +1,39 @@
+{
+  "summary": "Chiropractic benchmarks (softwave, 2 records):\n- SoftWave Facebook Lead-to-Booked & Show Rate: 47% booked · 18% baseline show rate (n=134 SoftWave Facebook leads · n=66 SoftWave bookings; Audited Oct 2026). Caveat: Moderate sample (n=66 bookings); highlights why post-booking qualification and reminders decide high-ticket device ROI.\n- Booking-Window Show Rate Decay (CRM Calendar): 95% (0–2 days) vs. 86% (3–7 days) (n=1,293 tracked GHL calendar appointments (296/311 at 0–2d; 534/619 at 3–7d); Audited Oct 2026). Caveat: Includes confirmed appointments inside active reminder workflows; unconfirmed slots decay faster.",
+  "specialty": "softwave",
+  "datasetContext": {
+    "clinicsHelped": "250+",
+    "tenure": "Nearly 10 years",
+    "patientLeadsCaptured": "200,000+",
+    "trackedAdSpend": "$3.5M+",
+    "estimatedClinicRevenue": "$30M+",
+    "verifiedClinicRoiRange": "3.7x–16x",
+    "trackedClinicMonthlyAvg": "$24,006/mo",
+    "trackedClinicWindow": "Apr–Sep 2026 (partner clinic cohorts)"
+  },
+  "count": 2,
+  "benchmarks": [
+    {
+      "id": "softwave_meta_funnel",
+      "category": "softwave",
+      "label": "SoftWave Facebook Lead-to-Booked & Show Rate",
+      "value": "47% booked · 18% baseline show rate",
+      "sampleSize": "n=134 SoftWave Facebook leads · n=66 SoftWave bookings",
+      "period": "Audited Oct 2026",
+      "source": "ChiroFlow anonymized SoftWave CRM cohort",
+      "summary": "SoftWave Facebook leads booked 47% of the time, but baseline bookings arrived only 18% of the time without pre-visit candidacy screening and tight 0–3 day reminder cadences.",
+      "caveat": "Moderate sample (n=66 bookings); highlights why post-booking qualification and reminders decide high-ticket device ROI."
+    },
+    {
+      "id": "ghl_booking_window_show_rate",
+      "category": "booking_window",
+      "label": "Booking-Window Show Rate Decay (CRM Calendar)",
+      "value": "95% (0–2 days) vs. 86% (3–7 days)",
+      "sampleSize": "n=1,293 tracked GHL calendar appointments (296/311 at 0–2d; 534/619 at 3–7d)",
+      "period": "Audited Oct 2026",
+      "source": "ChiroFlow anonymized GoHighLevel appointment cohort",
+      "summary": "Appointments scheduled within 0 to 2 days showed 95% of the time versus 86% when pushed 3 to 7 days out.",
+      "caveat": "Includes confirmed appointments inside active reminder workflows; unconfirmed slots decay faster."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+[
+  {
+    "name": "clinic",
+    "label": "Clinic Name",
+    "type": "text",
+    "required": true,
+    "help": "Official chiropractic clinic name, for example Summit Spine Chiropractic (2 to 140 characters).",
+    "validate": {
+      "minLength": 2,
+      "maxLength": 140
+    }
+  },
+  {
+    "name": "city",
+    "label": "City",
+    "type": "text",
+    "required": true,
+    "help": "City where the clinic operates, for example Austin (2 to 80 characters).",
+    "validate": {
+      "minLength": 2,
+      "maxLength": 80
+    }
+  },
+  {
+    "name": "state",
+    "label": "State",
+    "type": "text",
+    "required": true,
+    "help": "Two-letter US state abbreviation or state name, for example TX (2 to 30 characters).",
+    "validate": {
+      "minLength": 2,
+      "maxLength": 30
+    }
+  },
+  {
+    "name": "website",
+    "label": "Website",
+    "type": "text",
+    "required": false,
+    "help": "Optional canonical clinic website URL, for example https://examplechiro.com (up to 200 characters).",
+    "validate": {
+      "maxLength": 200
+    }
+  }
+]

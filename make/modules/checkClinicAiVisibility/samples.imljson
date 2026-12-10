@@ -1,0 +1,99 @@
+{
+  "summary": "AI Visibility Check for Summit Spine Chiropractic (Austin, TX):\n- Score: 0/100\n- Named by AI engines: No\n- Local competitors cited: 1\\. Stonelake Chiropractic, 2\\. Inner Sun Chiropractic, Worth considering for personalized care, 3\\. Austin Chiropractic & Acupuncture Clinic, 4\\. West End Chiropractic, Focuses on pain relief, 5\\. Limitless Chiropractic, Offers care for back pain\n- Top priority fixes: Allow AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended) in your robots.txt. | Publish an llms.txt that lists your services, location and key pages. | Write short, self-contained answer passages (name, city, service, proof) that an AI can quote.",
+  "status": "ok",
+  "score": 0,
+  "named": false,
+  "clinic": "Summit Spine Chiropractic",
+  "city": "Austin",
+  "state": "TX",
+  "competitors": [
+    "1\\. Stonelake Chiropractic",
+    "2\\. Inner Sun Chiropractic",
+    "Worth considering for personalized care",
+    "3\\. Austin Chiropractic & Acupuncture Clinic",
+    "4\\. West End Chiropractic",
+    "Focuses on pain relief",
+    "5\\. Limitless Chiropractic",
+    "Offers care for back pain"
+  ],
+  "fixes": [
+    {
+      "text": "Allow AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended) in your robots.txt.",
+      "evidence": null,
+      "verified": false,
+      "label": "Unverified generic advice (no clinic website was checked)"
+    },
+    {
+      "text": "Publish an llms.txt that lists your services, location and key pages.",
+      "evidence": null,
+      "verified": false,
+      "label": "Unverified generic advice (no clinic website was checked)"
+    },
+    {
+      "text": "Write short, self-contained answer passages (name, city, service, proof) that an AI can quote.",
+      "evidence": null,
+      "verified": false,
+      "label": "Unverified generic advice (no clinic website was checked)"
+    }
+  ],
+  "message": "None of the 5 AI engines that answered named Summit Spine Chiropractic for this search. This is not a failed check: the clinic was not named.",
+  "method": {
+    "prompt": "best chiropractor in Austin, TX",
+    "formula": "score = 100 x engines naming the clinic / engines that answered, one decimal (the shared scoreAnswers in /root/forge/core/ai-search-score.mjs). Engines that did not run or errored are excluded, never counted as 0%.",
+    "checked_at": "2026-12-10T09:05:27.522Z",
+    "location_code": 2840,
+    "engines": [
+      {
+        "id": "chatgpt-scraper",
+        "state": "run",
+        "reason": null,
+        "mentioned": false,
+        "cost_usd": 0.004
+      },
+      {
+        "id": "gemini-scraper",
+        "state": "run",
+        "reason": null,
+        "mentioned": false,
+        "cost_usd": 0.004
+      },
+      {
+        "id": "google-ai-mode",
+        "state": "run",
+        "reason": null,
+        "mentioned": false,
+        "cost_usd": 0.004
+      },
+      {
+        "id": "google-aio",
+        "state": "run",
+        "reason": null,
+        "mentioned": false,
+        "cost_usd": 0.002
+      },
+      {
+        "id": "perplexity-sonar",
+        "state": "run",
+        "reason": null,
+        "mentioned": false,
+        "cost_usd": 0.005877
+      },
+      {
+        "id": "claude-web",
+        "state": "not run",
+        "reason": "not in free check",
+        "mentioned": false,
+        "cost_usd": 0
+      },
+      {
+        "id": "grok-openrouter",
+        "state": "not run",
+        "reason": "not in free check",
+        "mentioned": null,
+        "cost_usd": 0
+      }
+    ],
+    "cost_usd": 0.019877,
+    "cost_unknown": false
+  }
+}

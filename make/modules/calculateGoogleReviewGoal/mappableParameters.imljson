@@ -1,0 +1,35 @@
+[
+  {
+    "name": "current_rating",
+    "label": "Current Rating",
+    "type": "number",
+    "required": true,
+    "help": "Current Google Business Profile star rating, 1.0 to 5.0.",
+    "validate": {
+      "min": 1,
+      "max": 5
+    }
+  },
+  {
+    "name": "current_reviews",
+    "label": "Current Review Count",
+    "type": "integer",
+    "required": true,
+    "help": "Current total Google review count (0 to 100000).",
+    "validate": {
+      "min": 0,
+      "max": 100000
+    }
+  },
+  {
+    "name": "target_rating",
+    "label": "Target Rating",
+    "type": "number",
+    "required": true,
+    "help": "Target star rating, 1.0 to 4.99. A perfect 5.0 is not reachable once any lower review exists.",
+    "validate": {
+      "min": 1,
+      "max": 4.99
+    }
+  }
+]

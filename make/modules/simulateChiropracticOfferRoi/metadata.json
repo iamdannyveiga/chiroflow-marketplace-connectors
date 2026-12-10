@@ -1,0 +1,7 @@
+{
+  "name": "simulateChiropracticOfferRoi",
+  "label": "Simulate Chiropractic Offer ROI",
+  "description": "Models an illustrative monthly chiropractic funnel (leads, booked, Day-1 showed, care plans, ROAS) from ad spend and conversion rates, plus a show-rate sensitivity. Illustrative only, not a guarantee.",
+  "type": "action",
+  "crud": "read"
+}

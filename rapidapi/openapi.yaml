@@ -1,0 +1,880 @@
+openapi: 3.0.3
+info:
+  title: ChiroFlow Clinic Growth API
+  version: 1.0.0
+  description: |-
+    Free, read-only chiropractic clinic growth tools exposed as a single JSON-RPC 2.0 (Model Context Protocol, Streamable HTTP) endpoint. Four tools: live AI search visibility check, anonymized market benchmarks, Google review goal math, and offer ROI simulation. No API key required. Rate limit: 60 requests per minute per IP.
+
+    Every call is `POST /api/mcp` with `Content-Type: application/json` and `Accept: application/json, text/event-stream`. Select a tool with `params.name`. Tool-level validation failures return HTTP 200 with `result.isError: true`.
+  termsOfService: https://chiroflow.ai/terms-of-service
+  contact:
+    name: ChiroFlow Support
+    email: support@chiroflow.ai
+    url: https://chiroflow.ai/support
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+externalDocs:
+  description: ChiroFlow Clinic Growth connector documentation
+  url: https://chiroflow.ai/mcp
+servers:
+- url: https://chiroflow.ai
+  description: Production (public, no authentication)
+tags:
+- name: MCP
+  description: JSON-RPC 2.0 endpoint for the four ChiroFlow tools.
+paths:
+  /api/mcp:
+    post:
+      operationId: callMcp
+      tags:
+      - MCP
+      summary: Call a ChiroFlow tool or list tools (JSON-RPC 2.0)
+      description: Send `tools/list` to discover the four tools, or `tools/call` with `params.name` and `params.arguments`
+        to run one. `check_clinic_ai_visibility` runs a live multi-engine check and can take up to about 60 seconds.
+      parameters:
+      - name: Accept
+        in: header
+        required: true
+        schema:
+          type: string
+          default: application/json, text/event-stream
+        description: Must include application/json and text/event-stream.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+              - $ref: '#/components/schemas/ToolsListRequest'
+              - $ref: '#/components/schemas/ToolCallRequest'
+            examples:
+              list_tools:
+                summary: List Available Tools
+                value:
+                  jsonrpc: '2.0'
+                  id: 1
+                  method: tools/list
+              check_clinic_ai_visibility:
+                summary: Check Clinic AI Visibility
+                value:
+                  jsonrpc: '2.0'
+                  id: 1
+                  method: tools/call
+                  params:
+                    name: check_clinic_ai_visibility
+                    arguments:
+                      clinic: Summit Spine Chiropractic
+                      city: Austin
+                      state: TX
+              benchmark_chiropractic_market:
+                summary: Benchmark Chiropractic Market
+                value:
+                  jsonrpc: '2.0'
+                  id: 1
+                  method: tools/call
+                  params:
+                    name: benchmark_chiropractic_market
+                    arguments:
+                      specialty: softwave
+              calculate_google_review_goal:
+                summary: Calculate Google Review Goal
+                value:
+                  jsonrpc: '2.0'
+                  id: 1
+                  method: tools/call
+                  params:
+                    name: calculate_google_review_goal
+                    arguments:
+                      current_rating: 4.5
+                      current_reviews: 72
+                      target_rating: 4.8
+              simulate_chiropractic_offer_roi:
+                summary: Simulate Chiropractic Offer ROI
+                value:
+                  jsonrpc: '2.0'
+                  id: 1
+                  method: tools/call
+                  params:
+                    name: simulate_chiropractic_offer_roi
+                    arguments:
+                      monthly_ad_spend: 2500
+                      cost_per_lead: 24
+                      booking_rate_pct: 65
+                      show_rate_pct: 40
+                      care_plan_close_rate_pct: 42
+                      avg_care_plan_value: 2000
+                      front_end_offer_price: 69
+              invalid_target_rating:
+                summary: Invalid input example (isError true)
+                value:
+                  jsonrpc: '2.0'
+                  id: 1
+                  method: tools/call
+                  params:
+                    name: calculate_google_review_goal
+                    arguments:
+                      current_rating: 4.6
+                      current_reviews: 87
+                      target_rating: 5.0
+      responses:
+        '200':
+          description: JSON-RPC response. Tool-level input errors return 200 with result.isError true.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - $ref: '#/components/schemas/ToolsListResponse'
+                - $ref: '#/components/schemas/ToolCallResponse'
+                - $ref: '#/components/schemas/JsonRpcErrorResponse'
+              examples:
+                calculate_google_review_goal:
+                  summary: 'Live response: calculate_google_review_goal'
+                  value:
+                    jsonrpc: '2.0'
+                    id: 1
+                    result:
+                      content:
+                      - type: text
+                        text: 'Need 108 consecutive 5-star reviews to raise 4.5 stars (72 reviews) to 4.8 (180 total). Projections:
+                          +10 -> 4.56, +25 -> 4.63, +50 -> 4.7. One 1-star review drops rating to 4.45 (7 five-stars to recover).
+                          Chiropractic Map Pack medians: #1=254 reviews (gap 182), #5=135 (gap 63).'
+                      structuredContent:
+                        valid: true
+                        currentRating: 4.5
+                        currentReviews: 72
+                        targetRating: 4.8
+                        alreadyAtTarget: false
+                        fiveStarReviewsNeeded: 108
+                        projectedTotalReviews: 180
+                        ratingAfter10FiveStars: 4.56
+                        ratingAfter25FiveStars: 4.63
+                        ratingAfter50FiveStars: 4.7
+                        oneStarDropRating: 4.45
+                        fiveStarsToRecoverOneStar: 7
+                        chiroBenchmarkContext:
+                          medianRank1Reviews: 254
+                          medianRank5Reviews: 135
+                          gapToRank5: 63
+                          gapToRank1: 182
+                          source: 519 public chiropractic competitors across 399 Google Maps grid scans (Sep–Nov 2026)
+                simulate_chiropractic_offer_roi:
+                  summary: 'Live response: simulate_chiropractic_offer_roi'
+                  value:
+                    jsonrpc: '2.0'
+                    id: 1
+                    result:
+                      content:
+                      - type: text
+                        text: 'Modeled monthly funnel (illustrative, not a guarantee): 104.17 leads -> 67.71 booked -> 27.08
+                          Day-1 showed ($92/showed) -> 11.38 care plans -> $24,619 total collected (9.85x ROAS, $22,119 net
+                          after ad spend). Lifting show rate +15 points to 55% models +$9,232/mo incremental revenue.'
+                      structuredContent:
+                        valid: true
+                        leads: 104.17
+                        bookedConsults: 67.71
+                        showedDay1Visits: 27.08
+                        newCarePlans: 11.38
+                        frontEndCollected: 1869
+                        carePlanCollected: 22750
+                        totalCollectedRevenue: 24619
+                        netAfterAdSpend: 22119
+                        roas: 9.85
+                        costPerBooked: 37
+                        costPerShowed: 92
+                        costPerNewCarePlan: 220
+                        liftWithTightFollowUp:
+                          projectedShowRatePct: 55
+                          projectedShowedVisits: 37.24
+                          projectedTotalRevenue: 33851
+                          incrementalMonthlyRevenue: 9232
+                        benchmarkNotes:
+                        - 'Observed multi-clinic baseline show rates: 58% for website search bookings (n=259) vs. 34% for
+                          Facebook bookings (n=2,499).'
+                        - 'Observed CRM booking-window decay: 95% showed at 0–2 days (296/311) vs. 86% at 3–7 days (534/619).'
+                        - Tracked ChiroFlow partner clinic cohorts logged 3.7x–16x return (avg $24,006/mo collected, Apr–Sep
+                          2026). Scenario math is illustrative, not a guarantee.
+                benchmark_chiropractic_market:
+                  summary: 'Live response: benchmark_chiropractic_market'
+                  value:
+                    jsonrpc: '2.0'
+                    id: 1
+                    result:
+                      content:
+                      - type: text
+                        text: |-
+                          Chiropractic benchmarks (softwave, 2 records):
+                          - SoftWave Facebook Lead-to-Booked & Show Rate: 47% booked · 18% baseline show rate (n=134 SoftWave Facebook leads · n=66 SoftWave bookings; Audited Oct 2026). Caveat: Moderate sample (n=66 bookings); highlights why post-booking qualification and reminders decide high-ticket device ROI.
+                          - Booking-Window Show Rate Decay (CRM Calendar): 95% (0–2 days) vs. 86% (3–7 days) (n=1,293 tracked GHL calendar appointments (296/311 at 0–2d; 534/619 at 3–7d); Audited Oct 2026). Caveat: Includes confirmed appointments inside active reminder workflows; unconfirmed slots decay faster.
+                      structuredContent:
+                        specialty: softwave
+                        datasetContext:
+                          clinicsHelped: 250+
+                          tenure: Nearly 10 years
+                          patientLeadsCaptured: 200,000+
+                          trackedAdSpend: $3.5M+
+                          estimatedClinicRevenue: $30M+
+                          verifiedClinicRoiRange: 3.7x–16x
+                          trackedClinicMonthlyAvg: $24,006/mo
+                          trackedClinicWindow: Apr–Sep 2026 (partner clinic cohorts)
+                        count: 2
+                        benchmarks:
+                        - id: softwave_meta_funnel
+                          category: softwave
+                          label: SoftWave Facebook Lead-to-Booked & Show Rate
+                          value: 47% booked · 18% baseline show rate
+                          sampleSize: n=134 SoftWave Facebook leads · n=66 SoftWave bookings
+                          period: Audited Oct 2026
+                          source: ChiroFlow anonymized SoftWave CRM cohort
+                          summary: SoftWave Facebook leads booked 47% of the time, but baseline bookings arrived only 18%
+                            of the time without pre-visit candidacy screening and tight 0–3 day reminder cadences.
+                          caveat: Moderate sample (n=66 bookings); highlights why post-booking qualification and reminders
+                            decide high-ticket device ROI.
+                        - id: ghl_booking_window_show_rate
+                          category: booking_window
+                          label: Booking-Window Show Rate Decay (CRM Calendar)
+                          value: 95% (0–2 days) vs. 86% (3–7 days)
+                          sampleSize: n=1,293 tracked GHL calendar appointments (296/311 at 0–2d; 534/619 at 3–7d)
+                          period: Audited Oct 2026
+                          source: ChiroFlow anonymized GoHighLevel appointment cohort
+                          summary: Appointments scheduled within 0 to 2 days showed 95% of the time versus 86% when pushed
+                            3 to 7 days out.
+                          caveat: Includes confirmed appointments inside active reminder workflows; unconfirmed slots decay
+                            faster.
+                invalid_target_rating:
+                  summary: Tool-level error (HTTP 200, isError true)
+                  value:
+                    jsonrpc: '2.0'
+                    id: 1
+                    result:
+                      content:
+                      - type: text
+                        text: 'Invalid input: Target rating must be between 1.0 and 4.99 (a perfect 5.0 cannot be reached
+                          mathematically once any sub-5-star review exists).'
+                      structuredContent:
+                        error: Target rating must be between 1.0 and 4.99 (a perfect 5.0 cannot be reached mathematically
+                          once any sub-5-star review exists).
+                      isError: true
+        '429':
+          description: Rate limit exceeded (60 requests per minute per IP).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JsonRpcErrorResponse'
+components:
+  schemas:
+    CheckClinicAiVisibilityArguments:
+      type: object
+      additionalProperties: false
+      properties:
+        clinic:
+          type: string
+          minLength: 2
+          maxLength: 140
+          description: Official chiropractic clinic name, for example Summit Spine Chiropractic (2 to 140 characters).
+        city:
+          type: string
+          minLength: 2
+          maxLength: 80
+          description: City where the clinic operates, for example Austin (2 to 80 characters).
+        state:
+          type: string
+          minLength: 2
+          maxLength: 30
+          description: Two-letter US state abbreviation or state name, for example TX (2 to 30 characters).
+        website:
+          type: string
+          maxLength: 200
+          description: Optional canonical clinic website URL, for example https://examplechiro.com (up to 200 characters).
+      required:
+      - clinic
+      - city
+      - state
+    CheckClinicAiVisibilityResult:
+      type: object
+      properties:
+        status:
+          type: string
+        score:
+          type: number
+        named:
+          type: boolean
+        clinic:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        competitors:
+          type: array
+          items:
+            type: string
+        fixes:
+          type: array
+          items:
+            type: object
+            properties:
+              text:
+                type: string
+              evidence:
+                type: string
+                nullable: true
+              verified:
+                type: boolean
+              label:
+                type: string
+            required:
+            - text
+            - evidence
+            - verified
+            - label
+        message:
+          type: string
+        method:
+          type: object
+          properties:
+            prompt:
+              type: string
+            formula:
+              type: string
+            checked_at:
+              type: string
+            location_code:
+              type: number
+            engines:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  state:
+                    type: string
+                  reason:
+                    type: string
+                    nullable: true
+                  mentioned:
+                    type: boolean
+                    nullable: true
+                  cost_usd:
+                    type: number
+                required:
+                - id
+                - state
+                - reason
+                - mentioned
+                - cost_usd
+            cost_usd:
+              type: number
+            cost_unknown:
+              type: boolean
+          required:
+          - prompt
+          - formula
+          - checked_at
+          - location_code
+          - engines
+          - cost_usd
+          - cost_unknown
+      required:
+      - status
+      - score
+      - named
+      - clinic
+      - city
+      - state
+      - competitors
+      - fixes
+      - message
+      - method
+    BenchmarkChiropracticMarketArguments:
+      type: object
+      additionalProperties: false
+      properties:
+        specialty:
+          type: string
+          enum:
+          - all
+          - general
+          - softwave
+          - stemwave
+          - decompression
+          - website_seo
+          - maps_concentration
+          - booking_window
+          - video_creative
+          default: all
+          description: Benchmark category to retrieve. Defaults to all.
+    BenchmarkChiropracticMarketResult:
+      type: object
+      properties:
+        specialty:
+          type: string
+        datasetContext:
+          type: object
+          properties:
+            clinicsHelped:
+              type: string
+            tenure:
+              type: string
+            patientLeadsCaptured:
+              type: string
+            trackedAdSpend:
+              type: string
+            estimatedClinicRevenue:
+              type: string
+            verifiedClinicRoiRange:
+              type: string
+            trackedClinicMonthlyAvg:
+              type: string
+            trackedClinicWindow:
+              type: string
+          required:
+          - clinicsHelped
+          - tenure
+          - patientLeadsCaptured
+          - trackedAdSpend
+          - estimatedClinicRevenue
+          - verifiedClinicRoiRange
+          - trackedClinicMonthlyAvg
+          - trackedClinicWindow
+        count:
+          type: number
+        benchmarks:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              category:
+                type: string
+              label:
+                type: string
+              value:
+                type: string
+              sampleSize:
+                type: string
+              period:
+                type: string
+              source:
+                type: string
+              summary:
+                type: string
+              caveat:
+                type: string
+            required:
+            - id
+            - category
+            - label
+            - value
+            - sampleSize
+            - period
+            - source
+            - summary
+            - caveat
+      required:
+      - specialty
+      - datasetContext
+      - count
+      - benchmarks
+    CalculateGoogleReviewGoalArguments:
+      type: object
+      additionalProperties: false
+      properties:
+        current_rating:
+          type: number
+          minimum: 1
+          maximum: 5
+          description: Current Google Business Profile star rating, 1.0 to 5.0.
+        current_reviews:
+          type: integer
+          minimum: 0
+          maximum: 100000
+          description: Current total Google review count (0 to 100000).
+        target_rating:
+          type: number
+          minimum: 1
+          maximum: 4.99
+          description: Target star rating, 1.0 to 4.99. A perfect 5.0 is not reachable once any lower review exists.
+      required:
+      - current_rating
+      - current_reviews
+      - target_rating
+    CalculateGoogleReviewGoalResult:
+      type: object
+      properties:
+        valid:
+          type: boolean
+        currentRating:
+          type: number
+        currentReviews:
+          type: number
+        targetRating:
+          type: number
+        alreadyAtTarget:
+          type: boolean
+        fiveStarReviewsNeeded:
+          type: number
+        projectedTotalReviews:
+          type: number
+        ratingAfter10FiveStars:
+          type: number
+        ratingAfter25FiveStars:
+          type: number
+        ratingAfter50FiveStars:
+          type: number
+        oneStarDropRating:
+          type: number
+        fiveStarsToRecoverOneStar:
+          type: number
+        chiroBenchmarkContext:
+          type: object
+          properties:
+            medianRank1Reviews:
+              type: number
+            medianRank5Reviews:
+              type: number
+            gapToRank5:
+              type: number
+            gapToRank1:
+              type: number
+            source:
+              type: string
+          required:
+          - medianRank1Reviews
+          - medianRank5Reviews
+          - gapToRank5
+          - gapToRank1
+          - source
+      required:
+      - valid
+      - currentRating
+      - currentReviews
+      - targetRating
+      - alreadyAtTarget
+      - fiveStarReviewsNeeded
+      - projectedTotalReviews
+      - ratingAfter10FiveStars
+      - ratingAfter25FiveStars
+      - ratingAfter50FiveStars
+      - oneStarDropRating
+      - fiveStarsToRecoverOneStar
+      - chiroBenchmarkContext
+    SimulateChiropracticOfferRoiArguments:
+      type: object
+      additionalProperties: false
+      properties:
+        monthly_ad_spend:
+          type: number
+          minimum: 100
+          maximum: 250000
+          description: Monthly ad spend in USD (100 to 250000).
+        cost_per_lead:
+          type: number
+          minimum: 3
+          maximum: 500
+          description: Cost per lead in USD (3 to 500).
+        booking_rate_pct:
+          type: number
+          minimum: 1
+          maximum: 100
+          description: Percent of leads that book (1 to 100).
+        show_rate_pct:
+          type: number
+          minimum: 1
+          maximum: 100
+          description: Percent of booked consults that show (1 to 100).
+        care_plan_close_rate_pct:
+          type: number
+          minimum: 0
+          maximum: 100
+          description: Percent of shown visits that start a care plan (0 to 100).
+        avg_care_plan_value:
+          type: number
+          minimum: 0
+          maximum: 25000
+          description: Average care plan value in USD (0 to 25000).
+        front_end_offer_price:
+          type: number
+          minimum: 0
+          maximum: 1000
+          default: 69
+          description: Front-end offer price in USD (0 to 1000). Defaults to 69.
+      required:
+      - monthly_ad_spend
+      - cost_per_lead
+      - booking_rate_pct
+      - show_rate_pct
+      - care_plan_close_rate_pct
+      - avg_care_plan_value
+    SimulateChiropracticOfferRoiResult:
+      type: object
+      properties:
+        valid:
+          type: boolean
+        leads:
+          type: number
+        bookedConsults:
+          type: number
+        showedDay1Visits:
+          type: number
+        newCarePlans:
+          type: number
+        frontEndCollected:
+          type: number
+        carePlanCollected:
+          type: number
+        totalCollectedRevenue:
+          type: number
+        netAfterAdSpend:
+          type: number
+        roas:
+          type: number
+        costPerBooked:
+          type: number
+        costPerShowed:
+          type: number
+        costPerNewCarePlan:
+          type: number
+        liftWithTightFollowUp:
+          type: object
+          properties:
+            projectedShowRatePct:
+              type: number
+            projectedShowedVisits:
+              type: number
+            projectedTotalRevenue:
+              type: number
+            incrementalMonthlyRevenue:
+              type: number
+          required:
+          - projectedShowRatePct
+          - projectedShowedVisits
+          - projectedTotalRevenue
+          - incrementalMonthlyRevenue
+        benchmarkNotes:
+          type: array
+          items:
+            type: string
+      required:
+      - valid
+      - leads
+      - bookedConsults
+      - showedDay1Visits
+      - newCarePlans
+      - frontEndCollected
+      - carePlanCollected
+      - totalCollectedRevenue
+      - netAfterAdSpend
+      - roas
+      - costPerBooked
+      - costPerShowed
+      - costPerNewCarePlan
+      - liftWithTightFollowUp
+      - benchmarkNotes
+    ToolName:
+      type: string
+      enum:
+      - check_clinic_ai_visibility
+      - benchmark_chiropractic_market
+      - calculate_google_review_goal
+      - simulate_chiropractic_offer_roi
+    JsonRpcId:
+      oneOf:
+      - type: integer
+      - type: string
+      description: Client-chosen request id, echoed in the response.
+    ToolsListRequest:
+      type: object
+      required:
+      - jsonrpc
+      - id
+      - method
+      properties:
+        jsonrpc:
+          type: string
+          enum:
+          - '2.0'
+        id:
+          $ref: '#/components/schemas/JsonRpcId'
+        method:
+          type: string
+          enum:
+          - tools/list
+        params:
+          type: object
+    ToolCallParams:
+      type: object
+      required:
+      - name
+      - arguments
+      properties:
+        name:
+          $ref: '#/components/schemas/ToolName'
+        arguments:
+          oneOf:
+          - $ref: '#/components/schemas/CheckClinicAiVisibilityArguments'
+          - $ref: '#/components/schemas/BenchmarkChiropracticMarketArguments'
+          - $ref: '#/components/schemas/CalculateGoogleReviewGoalArguments'
+          - $ref: '#/components/schemas/SimulateChiropracticOfferRoiArguments'
+    ToolCallRequest:
+      type: object
+      required:
+      - jsonrpc
+      - id
+      - method
+      - params
+      properties:
+        jsonrpc:
+          type: string
+          enum:
+          - '2.0'
+        id:
+          $ref: '#/components/schemas/JsonRpcId'
+        method:
+          type: string
+          enum:
+          - tools/call
+        params:
+          $ref: '#/components/schemas/ToolCallParams'
+    ToolAnnotations:
+      type: object
+      properties:
+        title:
+          type: string
+        readOnlyHint:
+          type: boolean
+        destructiveHint:
+          type: boolean
+        idempotentHint:
+          type: boolean
+        openWorldHint:
+          type: boolean
+    ToolDescriptor:
+      type: object
+      required:
+      - name
+      - inputSchema
+      properties:
+        name:
+          $ref: '#/components/schemas/ToolName'
+        title:
+          type: string
+        description:
+          type: string
+        inputSchema:
+          type: object
+          description: JSON Schema for the tool arguments.
+        annotations:
+          $ref: '#/components/schemas/ToolAnnotations'
+    ToolsListResponse:
+      type: object
+      required:
+      - jsonrpc
+      - id
+      - result
+      properties:
+        jsonrpc:
+          type: string
+          enum:
+          - '2.0'
+        id:
+          $ref: '#/components/schemas/JsonRpcId'
+        result:
+          type: object
+          required:
+          - tools
+          properties:
+            tools:
+              type: array
+              items:
+                $ref: '#/components/schemas/ToolDescriptor'
+    TextContent:
+      type: object
+      required:
+      - type
+      - text
+      properties:
+        type:
+          type: string
+          enum:
+          - text
+        text:
+          type: string
+    ToolErrorStructuredContent:
+      type: object
+      description: Returned in structuredContent when isError is true (tool-level validation failure).
+      required:
+      - error
+      properties:
+        error:
+          type: string
+        allowed:
+          type: array
+          items:
+            type: string
+    ToolCallResult:
+      type: object
+      required:
+      - content
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/TextContent'
+        structuredContent:
+          description: Tool-specific structured result, or ToolErrorStructuredContent when isError is true.
+          oneOf:
+          - $ref: '#/components/schemas/CheckClinicAiVisibilityResult'
+          - $ref: '#/components/schemas/BenchmarkChiropracticMarketResult'
+          - $ref: '#/components/schemas/CalculateGoogleReviewGoalResult'
+          - $ref: '#/components/schemas/SimulateChiropracticOfferRoiResult'
+          - $ref: '#/components/schemas/ToolErrorStructuredContent'
+        isError:
+          type: boolean
+          description: Present and true when the tool rejected the input.
+    ToolCallResponse:
+      type: object
+      required:
+      - jsonrpc
+      - id
+      - result
+      properties:
+        jsonrpc:
+          type: string
+          enum:
+          - '2.0'
+        id:
+          $ref: '#/components/schemas/JsonRpcId'
+        result:
+          $ref: '#/components/schemas/ToolCallResult'
+    JsonRpcError:
+      type: object
+      required:
+      - code
+      - message
+      properties:
+        code:
+          type: integer
+          example: -32602
+        message:
+          type: string
+        data: {}
+    JsonRpcErrorResponse:
+      type: object
+      required:
+      - jsonrpc
+      - error
+      properties:
+        jsonrpc:
+          type: string
+          enum:
+          - '2.0'
+        id:
+          nullable: true
+          oneOf:
+          - type: integer
+          - type: string
+        error:
+          $ref: '#/components/schemas/JsonRpcError'

@@ -1,0 +1,80 @@
+[
+  {
+    "name": "monthly_ad_spend",
+    "label": "Monthly Ad Spend (USD)",
+    "type": "number",
+    "required": true,
+    "help": "Monthly ad spend in USD (100 to 250000).",
+    "validate": {
+      "min": 100,
+      "max": 250000
+    }
+  },
+  {
+    "name": "cost_per_lead",
+    "label": "Cost Per Lead (USD)",
+    "type": "number",
+    "required": true,
+    "help": "Cost per lead in USD (3 to 500).",
+    "validate": {
+      "min": 3,
+      "max": 500
+    }
+  },
+  {
+    "name": "booking_rate_pct",
+    "label": "Booking Rate (%)",
+    "type": "number",
+    "required": true,
+    "help": "Percent of leads that book (1 to 100).",
+    "validate": {
+      "min": 1,
+      "max": 100
+    }
+  },
+  {
+    "name": "show_rate_pct",
+    "label": "Show Rate (%)",
+    "type": "number",
+    "required": true,
+    "help": "Percent of booked consults that show (1 to 100).",
+    "validate": {
+      "min": 1,
+      "max": 100
+    }
+  },
+  {
+    "name": "care_plan_close_rate_pct",
+    "label": "Care Plan Close Rate (%)",
+    "type": "number",
+    "required": true,
+    "help": "Percent of shown visits that start a care plan (0 to 100).",
+    "validate": {
+      "min": 0,
+      "max": 100
+    }
+  },
+  {
+    "name": "avg_care_plan_value",
+    "label": "Average Care Plan Value (USD)",
+    "type": "number",
+    "required": true,
+    "help": "Average care plan value in USD (0 to 25000).",
+    "validate": {
+      "min": 0,
+      "max": 25000
+    }
+  },
+  {
+    "name": "front_end_offer_price",
+    "label": "Front-End Offer Price (USD)",
+    "type": "number",
+    "required": false,
+    "help": "Front-end offer price in USD (0 to 1000). Defaults to 69.",
+    "default": 69,
+    "validate": {
+      "min": 0,
+      "max": 1000
+    }
+  }
+]

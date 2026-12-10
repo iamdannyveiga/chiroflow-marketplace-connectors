@@ -1,0 +1,22 @@
+{
+  "summary": "Need 108 consecutive 5-star reviews to raise 4.5 stars (72 reviews) to 4.8 (180 total). Projections: +10 -> 4.56, +25 -> 4.63, +50 -> 4.7. One 1-star review drops rating to 4.45 (7 five-stars to recover). Chiropractic Map Pack medians: #1=254 reviews (gap 182), #5=135 (gap 63).",
+  "valid": true,
+  "currentRating": 4.5,
+  "currentReviews": 72,
+  "targetRating": 4.8,
+  "alreadyAtTarget": false,
+  "fiveStarReviewsNeeded": 108,
+  "projectedTotalReviews": 180,
+  "ratingAfter10FiveStars": 4.56,
+  "ratingAfter25FiveStars": 4.63,
+  "ratingAfter50FiveStars": 4.7,
+  "oneStarDropRating": 4.45,
+  "fiveStarsToRecoverOneStar": 7,
+  "chiroBenchmarkContext": {
+    "medianRank1Reviews": 254,
+    "medianRank5Reviews": 135,
+    "gapToRank5": 63,
+    "gapToRank1": 182,
+    "source": "519 public chiropractic competitors across 399 Google Maps grid scans (Sep–Nov 2026)"
+  }
+}

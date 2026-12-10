@@ -1,0 +1,35 @@
+{
+  "url": "/api/mcp",
+  "method": "POST",
+  "body": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "calculate_google_review_goal",
+      "arguments": {
+        "current_rating": "{{parameters.current_rating}}",
+        "current_reviews": "{{parameters.current_reviews}}",
+        "target_rating": "{{parameters.target_rating}}"
+      }
+    }
+  },
+  "response": {
+    "output": {
+      "summary": "{{body.result.content[0].text}}",
+      "valid": "{{body.result.structuredContent.valid}}",
+      "currentRating": "{{body.result.structuredContent.currentRating}}",
+      "currentReviews": "{{body.result.structuredContent.currentReviews}}",
+      "targetRating": "{{body.result.structuredContent.targetRating}}",
+      "alreadyAtTarget": "{{body.result.structuredContent.alreadyAtTarget}}",
+      "fiveStarReviewsNeeded": "{{body.result.structuredContent.fiveStarReviewsNeeded}}",
+      "projectedTotalReviews": "{{body.result.structuredContent.projectedTotalReviews}}",
+      "ratingAfter10FiveStars": "{{body.result.structuredContent.ratingAfter10FiveStars}}",
+      "ratingAfter25FiveStars": "{{body.result.structuredContent.ratingAfter25FiveStars}}",
+      "ratingAfter50FiveStars": "{{body.result.structuredContent.ratingAfter50FiveStars}}",
+      "oneStarDropRating": "{{body.result.structuredContent.oneStarDropRating}}",
+      "fiveStarsToRecoverOneStar": "{{body.result.structuredContent.fiveStarsToRecoverOneStar}}",
+      "chiroBenchmarkContext": "{{body.result.structuredContent.chiroBenchmarkContext}}"
+    }
+  }
+}

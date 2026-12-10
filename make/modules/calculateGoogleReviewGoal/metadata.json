@@ -1,0 +1,7 @@
+{
+  "name": "calculateGoogleReviewGoal",
+  "label": "Calculate Google Review Goal",
+  "description": "Computes the number of consecutive 5-star Google reviews needed to reach a target star rating, the cost of one 1-star review, and compares review count to chiropractic Map Pack #1 and #5 medians.",
+  "type": "action",
+  "crud": "read"
+}

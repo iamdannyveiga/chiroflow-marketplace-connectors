@@ -1,0 +1,48 @@
+[
+  {
+    "name": "specialty",
+    "label": "Specialty",
+    "type": "select",
+    "required": false,
+    "help": "Benchmark category to retrieve. Defaults to all.",
+    "default": "all",
+    "options": [
+      {
+        "value": "all",
+        "label": "all"
+      },
+      {
+        "value": "general",
+        "label": "general"
+      },
+      {
+        "value": "softwave",
+        "label": "softwave"
+      },
+      {
+        "value": "stemwave",
+        "label": "stemwave"
+      },
+      {
+        "value": "decompression",
+        "label": "decompression"
+      },
+      {
+        "value": "website_seo",
+        "label": "website_seo"
+      },
+      {
+        "value": "maps_concentration",
+        "label": "maps_concentration"
+      },
+      {
+        "value": "booking_window",
+        "label": "booking_window"
+      },
+      {
+        "value": "video_creative",
+        "label": "video_creative"
+      }
+    ]
+  }
+]

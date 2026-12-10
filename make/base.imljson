@@ -1,0 +1,13 @@
+{
+  "baseUrl": "https://chiroflow.ai",
+  "headers": {
+    "Content-Type": "application/json",
+    "Accept": "application/json, text/event-stream"
+  },
+  "response": {
+    "valid": "{{empty(body.error) && not(body.result.isError)}}",
+    "error": {
+      "message": "[{{statusCode}}] {{ifempty(body.error.message; body.result.content[0].text)}}"
+    }
+  }
+}

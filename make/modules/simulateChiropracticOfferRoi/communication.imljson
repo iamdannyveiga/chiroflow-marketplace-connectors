@@ -1,0 +1,41 @@
+{
+  "url": "/api/mcp",
+  "method": "POST",
+  "body": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "simulate_chiropractic_offer_roi",
+      "arguments": {
+        "monthly_ad_spend": "{{parameters.monthly_ad_spend}}",
+        "cost_per_lead": "{{parameters.cost_per_lead}}",
+        "booking_rate_pct": "{{parameters.booking_rate_pct}}",
+        "show_rate_pct": "{{parameters.show_rate_pct}}",
+        "care_plan_close_rate_pct": "{{parameters.care_plan_close_rate_pct}}",
+        "avg_care_plan_value": "{{parameters.avg_care_plan_value}}",
+        "front_end_offer_price": "{{parameters.front_end_offer_price}}"
+      }
+    }
+  },
+  "response": {
+    "output": {
+      "summary": "{{body.result.content[0].text}}",
+      "valid": "{{body.result.structuredContent.valid}}",
+      "leads": "{{body.result.structuredContent.leads}}",
+      "bookedConsults": "{{body.result.structuredContent.bookedConsults}}",
+      "showedDay1Visits": "{{body.result.structuredContent.showedDay1Visits}}",
+      "newCarePlans": "{{body.result.structuredContent.newCarePlans}}",
+      "frontEndCollected": "{{body.result.structuredContent.frontEndCollected}}",
+      "carePlanCollected": "{{body.result.structuredContent.carePlanCollected}}",
+      "totalCollectedRevenue": "{{body.result.structuredContent.totalCollectedRevenue}}",
+      "netAfterAdSpend": "{{body.result.structuredContent.netAfterAdSpend}}",
+      "roas": "{{body.result.structuredContent.roas}}",
+      "costPerBooked": "{{body.result.structuredContent.costPerBooked}}",
+      "costPerShowed": "{{body.result.structuredContent.costPerShowed}}",
+      "costPerNewCarePlan": "{{body.result.structuredContent.costPerNewCarePlan}}",
+      "liftWithTightFollowUp": "{{body.result.structuredContent.liftWithTightFollowUp}}",
+      "benchmarkNotes": "{{body.result.structuredContent.benchmarkNotes}}"
+    }
+  }
+}

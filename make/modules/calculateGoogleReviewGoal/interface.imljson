@@ -1,0 +1,99 @@
+[
+  {
+    "name": "summary",
+    "label": "Summary",
+    "type": "text"
+  },
+  {
+    "name": "valid",
+    "label": "valid",
+    "type": "boolean"
+  },
+  {
+    "name": "currentRating",
+    "label": "currentRating",
+    "type": "number"
+  },
+  {
+    "name": "currentReviews",
+    "label": "currentReviews",
+    "type": "number"
+  },
+  {
+    "name": "targetRating",
+    "label": "targetRating",
+    "type": "number"
+  },
+  {
+    "name": "alreadyAtTarget",
+    "label": "alreadyAtTarget",
+    "type": "boolean"
+  },
+  {
+    "name": "fiveStarReviewsNeeded",
+    "label": "fiveStarReviewsNeeded",
+    "type": "number"
+  },
+  {
+    "name": "projectedTotalReviews",
+    "label": "projectedTotalReviews",
+    "type": "number"
+  },
+  {
+    "name": "ratingAfter10FiveStars",
+    "label": "ratingAfter10FiveStars",
+    "type": "number"
+  },
+  {
+    "name": "ratingAfter25FiveStars",
+    "label": "ratingAfter25FiveStars",
+    "type": "number"
+  },
+  {
+    "name": "ratingAfter50FiveStars",
+    "label": "ratingAfter50FiveStars",
+    "type": "number"
+  },
+  {
+    "name": "oneStarDropRating",
+    "label": "oneStarDropRating",
+    "type": "number"
+  },
+  {
+    "name": "fiveStarsToRecoverOneStar",
+    "label": "fiveStarsToRecoverOneStar",
+    "type": "number"
+  },
+  {
+    "name": "chiroBenchmarkContext",
+    "label": "chiroBenchmarkContext",
+    "type": "collection",
+    "spec": [
+      {
+        "name": "medianRank1Reviews",
+        "label": "medianRank1Reviews",
+        "type": "number"
+      },
+      {
+        "name": "medianRank5Reviews",
+        "label": "medianRank5Reviews",
+        "type": "number"
+      },
+      {
+        "name": "gapToRank5",
+        "label": "gapToRank5",
+        "type": "number"
+      },
+      {
+        "name": "gapToRank1",
+        "label": "gapToRank1",
+        "type": "number"
+      },
+      {
+        "name": "source",
+        "label": "source",
+        "type": "text"
+      }
+    ]
+  }
+]

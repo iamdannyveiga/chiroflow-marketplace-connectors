@@ -1,0 +1,27 @@
+{
+  "summary": "Modeled monthly funnel (illustrative, not a guarantee): 104.17 leads -> 67.71 booked -> 27.08 Day-1 showed ($92/showed) -> 11.38 care plans -> $24,619 total collected (9.85x ROAS, $22,119 net after ad spend). Lifting show rate +15 points to 55% models +$9,232/mo incremental revenue.",
+  "valid": true,
+  "leads": 104.17,
+  "bookedConsults": 67.71,
+  "showedDay1Visits": 27.08,
+  "newCarePlans": 11.38,
+  "frontEndCollected": 1869,
+  "carePlanCollected": 22750,
+  "totalCollectedRevenue": 24619,
+  "netAfterAdSpend": 22119,
+  "roas": 9.85,
+  "costPerBooked": 37,
+  "costPerShowed": 92,
+  "costPerNewCarePlan": 220,
+  "liftWithTightFollowUp": {
+    "projectedShowRatePct": 55,
+    "projectedShowedVisits": 37.24,
+    "projectedTotalRevenue": 33851,
+    "incrementalMonthlyRevenue": 9232
+  },
+  "benchmarkNotes": [
+    "Observed multi-clinic baseline show rates: 58% for website search bookings (n=259) vs. 34% for Facebook bookings (n=2,499).",
+    "Observed CRM booking-window decay: 95% showed at 0–2 days (296/311) vs. 86% at 3–7 days (534/619).",
+    "Tracked ChiroFlow partner clinic cohorts logged 3.7x–16x return (avg $24,006/mo collected, Apr–Sep 2026). Scenario math is illustrative, not a guarantee."
+  ]
+}

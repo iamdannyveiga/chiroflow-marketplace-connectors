@@ -1,0 +1,24 @@
+{
+  "url": "/api/mcp",
+  "method": "POST",
+  "body": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "benchmark_chiropractic_market",
+      "arguments": {
+        "specialty": "{{parameters.specialty}}"
+      }
+    }
+  },
+  "response": {
+    "output": {
+      "summary": "{{body.result.content[0].text}}",
+      "specialty": "{{body.result.structuredContent.specialty}}",
+      "datasetContext": "{{body.result.structuredContent.datasetContext}}",
+      "count": "{{body.result.structuredContent.count}}",
+      "benchmarks": "{{body.result.structuredContent.benchmarks}}"
+    }
+  }
+}

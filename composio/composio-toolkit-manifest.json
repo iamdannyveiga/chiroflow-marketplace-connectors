@@ -1,0 +1,224 @@
+{
+  "_note": "Submission artifact prepared from the live tools/list of https://chiroflow.ai/api/mcp. Composio onboards remote MCP servers via its partnerships form; this file is a structured reference for that review, not a verified Composio import format.",
+  "slug": "chiroflow_clinic_growth",
+  "name": "ChiroFlow Clinic Growth",
+  "description": "Free read-only chiropractic clinic growth tools: Google review goal math, offer ROI simulation, anonymized market benchmarks, and live AI search visibility checks.",
+  "categories": [
+    "marketing",
+    "healthcare",
+    "analytics"
+  ],
+  "logo": "https://chiroflow.ai/portal/icon-512.png",
+  "website": "https://chiroflow.ai/mcp",
+  "docs_url": "https://chiroflow.ai/mcp",
+  "privacy_policy_url": "https://chiroflow.ai/privacy-policy",
+  "terms_of_service_url": "https://chiroflow.ai/terms-of-service",
+  "support_url": "https://chiroflow.ai/support",
+  "contact": {
+    "email": "support@chiroflow.ai",
+    "phone": "+1 (210) 988-6211",
+    "social": "https://x.com/dannyveigatx"
+  },
+  "mcp": {
+    "transport": "streamable-http",
+    "url": "https://chiroflow.ai/api/mcp",
+    "headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json, text/event-stream"
+    }
+  },
+  "auth_scheme": "NO_AUTH",
+  "pricing": "Free",
+  "actions": [
+    {
+      "slug": "CHECK_CLINIC_AI_VISIBILITY",
+      "name": "check_clinic_ai_visibility",
+      "title": "Check Clinic AI Visibility",
+      "description": "Checks whether a chiropractic clinic is named for its city across ChatGPT, Gemini, Google AI, and Perplexity. Returns a 0-100 score, named local competitors, and site fixes. Live check, can take up to about 60 seconds.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "clinic": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 140,
+            "description": "Official chiropractic clinic name, for example Summit Spine Chiropractic (2 to 140 characters)."
+          },
+          "city": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "description": "City where the clinic operates, for example Austin (2 to 80 characters)."
+          },
+          "state": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 30,
+            "description": "Two-letter US state abbreviation or state name, for example TX (2 to 30 characters)."
+          },
+          "website": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Optional canonical clinic website URL, for example https://examplechiro.com (up to 200 characters)."
+          }
+        },
+        "required": [
+          "clinic",
+          "city",
+          "state"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "slug": "BENCHMARK_CHIROPRACTIC_MARKET",
+      "name": "benchmark_chiropractic_market",
+      "title": "Benchmark Chiropractic Market",
+      "description": "Returns anonymized chiropractic marketing and Google Maps benchmarks with explicit sample sizes, observation windows and caveats, by specialty category.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "specialty": {
+            "type": "string",
+            "enum": [
+              "all",
+              "general",
+              "softwave",
+              "stemwave",
+              "decompression",
+              "website_seo",
+              "maps_concentration",
+              "booking_window",
+              "video_creative"
+            ],
+            "default": "all",
+            "description": "Benchmark category to retrieve. Defaults to all."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "slug": "CALCULATE_GOOGLE_REVIEW_GOAL",
+      "name": "calculate_google_review_goal",
+      "title": "Calculate Google Review Goal",
+      "description": "Computes the number of consecutive 5-star Google reviews needed to reach a target star rating, the cost of one 1-star review, and compares review count to chiropractic Map Pack #1 and #5 medians.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "current_rating": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Current Google Business Profile star rating, 1.0 to 5.0."
+          },
+          "current_reviews": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "Current total Google review count (0 to 100000)."
+          },
+          "target_rating": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 4.99,
+            "description": "Target star rating, 1.0 to 4.99. A perfect 5.0 is not reachable once any lower review exists."
+          }
+        },
+        "required": [
+          "current_rating",
+          "current_reviews",
+          "target_rating"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "slug": "SIMULATE_CHIROPRACTIC_OFFER_ROI",
+      "name": "simulate_chiropractic_offer_roi",
+      "title": "Simulate Chiropractic Offer ROI",
+      "description": "Models an illustrative monthly chiropractic funnel (leads, booked, Day-1 showed, care plans, ROAS) from ad spend and conversion rates, plus a show-rate sensitivity. Illustrative only, not a guarantee.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "monthly_ad_spend": {
+            "type": "number",
+            "minimum": 100,
+            "maximum": 250000,
+            "description": "Monthly ad spend in USD (100 to 250000)."
+          },
+          "cost_per_lead": {
+            "type": "number",
+            "minimum": 3,
+            "maximum": 500,
+            "description": "Cost per lead in USD (3 to 500)."
+          },
+          "booking_rate_pct": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Percent of leads that book (1 to 100)."
+          },
+          "show_rate_pct": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Percent of booked consults that show (1 to 100)."
+          },
+          "care_plan_close_rate_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Percent of shown visits that start a care plan (0 to 100)."
+          },
+          "avg_care_plan_value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 25000,
+            "description": "Average care plan value in USD (0 to 25000)."
+          },
+          "front_end_offer_price": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000,
+            "default": 69,
+            "description": "Front-end offer price in USD (0 to 1000). Defaults to 69."
+          }
+        },
+        "required": [
+          "monthly_ad_spend",
+          "cost_per_lead",
+          "booking_rate_pct",
+          "show_rate_pct",
+          "care_plan_close_rate_pct",
+          "avg_care_plan_value"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
